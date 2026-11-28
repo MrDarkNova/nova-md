@@ -115,3 +115,11 @@ The chatbot is Mrs Nova: DarkNova's love. She texts like a real girl, sweet, fli
 Use a host that stays online. The startup command is `npm start`. Install `ffmpeg` on the host so audio effects and video conversion can run.
 
 Do not upload `.env` or the `session` folder to GitHub. Those belong to the person who paired the bot.
+
+## Credits
+
+The WhatsApp connection runs on [plogme](https://www.npmjs.com/package/plogme) (pinned to version 2.2.13).
+
+Based on @crysnovax/baileys by Crysnovax.
+
+plogme is under the Crysnovax Source License v1.0: personal and non-commercial use, with this credit kept visible (it is also the last line of `/menu`). The full licence text ships with the package, in `node_modules/plogme/LICENSE`.
