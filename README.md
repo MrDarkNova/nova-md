@@ -116,6 +116,34 @@ Use a host that stays online. The startup command is `npm start`. Install `ffmpe
 
 Do not upload `.env` or the `session` folder to GitHub. Those belong to the person who paired the bot.
 
+## Extra WhatsApp features (from plogme)
+
+These use what the plogme library can do on top of the usual. WhatsApp decides whether it shows them, so on some phones
+a card or a button may look plainer than described, and the bot says so when WhatsApp refuses one.
+
+Group look (group admins, and the bot must be a group admin):
+- `/gwallpaper` reply to a photo. Add a number for how dark it is: `/gwallpaper 30`.
+- `/resetgwallpaper` puts the default back.
+- `/gcolor emerald` sets the chat colour (`blue`, `blue-tonal`, `emerald`, `emerald-tonal`, `pink`, `red`, `royal`, `purple`, `green`).
+
+Private chat look (anyone, in their own chat with the bot): `/chatwallpaper`, `/resetchatwallpaper`, `/chatcolor`. They work like the group ones.
+
+Messages and cards (anyone):
+- `/event Movie night | tomorrow 7pm | My place | bring snacks` posts a WhatsApp event. Add `for 2h` after the time for an end.
+- `/buttons Pick one | Menu=/menu | Docs=https://example.com` up to 3 buttons. A button sends a command back or opens a link.
+- `/richlist Next steps | Test: run the tests | Deploy: publish it`
+- `/table Build | Service, State | API, Online | Worker, Down`
+- `/codeblock js console.log(1)`, or reply to a message that holds the code: `/codeblock python`
+- `/copybutton npm install plogme` and `/quotecopy Install first | npm install plogme` give a one tap copy.
+- `/carousel Pick a plan`, then one card per line: `title ; text ; picture link ; button=link`.
+- `/album` followed by two or more picture or video links.
+- `/progress Uploading` shows a bar that fills up.
+- `/profilecard instagram crysnovax Crysnovax` (also `facebook`, `tiktok`, `youtube`, `x`).
+
+Owner only: `/statusmention @person words` posts a status that mentions people (reply to a photo or video to post that).
+
+The carousel is sent as an ordinary message on purpose: plogme 2.2.13's own `sendCarousel` crashes every time.
+
 ## Credits
 
 The WhatsApp connection runs on [plogme](https://www.npmjs.com/package/plogme) (pinned to version 2.2.13).
