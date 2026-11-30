@@ -128,6 +128,15 @@ Group look (group admins, and the bot must be a group admin):
 
 Private chat look (anyone, in their own chat with the bot): `/chatwallpaper`, `/resetchatwallpaper`, `/chatcolor`. They work like the group ones.
 
+Whole themes, colour and wallpaper together: `/gtheme` (group admins, the bot must be a group admin) and `/chattheme` (a private chat).
+- `/gtheme` alone shows a numbered sheet of all 24 themes (each drawn in code, no downloads). `/gtheme sunset`, `/gtheme 5` or `/gtheme midnight aurora` applies one.
+- `/gtheme sunset 30` makes the wallpaper 30% darker. `/gtheme sunset solid` sends flat colours only, with no picture.
+- `/gtheme random` picks one. `/gtheme emerald` (a bare colour name) picks the theme that goes with that colour.
+- Reply to a photo with `/gtheme emerald` to use your own photo as the wallpaper, with that theme's bubble colour.
+- `/gtheme reset` takes the chat back to WhatsApp's own look.
+- `/gcolor` and `/chatcolor` change the bubble colour only, because that is all a colour message carries. For the whole look use the theme commands, which put the colour and the wallpaper in the same message.
+- The shop's `/theme` (card looks for rank and profile cards) is a different thing and is unchanged.
+
 Messages and cards (anyone):
 - `/event Movie night | tomorrow 7pm | My place | bring snacks` posts a WhatsApp event. Add `for 2h` after the time for an end.
 - `/buttons Pick one | Menu=/menu | Docs=https://example.com` up to 3 buttons. A button sends a command back or opens a link.
@@ -143,11 +152,3 @@ Messages and cards (anyone):
 Owner only: `/statusmention @person words` posts a status that mentions people (reply to a photo or video to post that).
 
 The carousel is sent as an ordinary message on purpose: plogme 2.2.13's own `sendCarousel` crashes every time.
-
-## Credits
-
-The WhatsApp connection runs on [plogme](https://www.npmjs.com/package/plogme) (pinned to version 2.2.13).
-
-Based on @crysnovax/baileys by Crysnovax.
-
-plogme is under the Crysnovax Source License v1.0: personal and non-commercial use, with this credit kept visible (it is also the last line of `/menu`). The full licence text ships with the package, in `node_modules/plogme/LICENSE`.

@@ -1,7 +1,7 @@
 {
   "name": "nova-md",
   "version": "2.0.0",
-  "description": "NOVA_MD — multi-function WhatsApp bot on plogme (based on @crysnovax/baileys by Crysnovax)",
+  "description": "NOVA_MD — multi-function WhatsApp bot",
   "type": "module",
   "main": "src/index.js",
   "scripts": {
