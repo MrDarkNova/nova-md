@@ -152,3 +152,12 @@ Messages and cards (anyone):
 Owner only: `/statusmention @person words` posts a status that mentions people (reply to a photo or video to post that).
 
 The carousel is sent as an ordinary message on purpose: plogme 2.2.13's own `sendCarousel` crashes every time.
+
+## For sale: pairing and the source code
+
+Pairing is paid, and the bot is for sale. Anyone who is not an admin and tries to pair sees a card that says so, with two buttons: DM Developer (opens a chat with +2349069341625) and See Pricing.
+
+- Prices: bot source code ₦15,000, pairing ₦1,000. They, the currency and the developer's number are all in `src/lib/sale.js`, so a change is one edit.
+- WhatsApp: `/pair` from anyone but the owner shows the card. See Pricing sends `/pricing`, which anyone can also type. The pricing card has a Buy button for each item that opens the developer's WhatsApp with the message already typed.
+- Telegram: PAIR, PAIRING CODE, QR CODE and NEW QR show the same panel to anyone whose Telegram id is not in `TELEGRAM_ADMINS`. Someone who already has a number linked can still get a new code for that number. Set `TELEGRAM_DEV` and DM Developer opens that Telegram account instead of WhatsApp.
+- Admins and the owner pair exactly as before.
