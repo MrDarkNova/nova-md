@@ -153,6 +153,24 @@ Owner only: `/statusmention @person words` posts a status that mentions people (
 
 The carousel is sent as an ordinary message on purpose: plogme 2.2.13's own `sendCarousel` crashes every time.
 
+## Newest WhatsApp looks (from plogme)
+
+Every look plogme 2.2.13 can send that the bot did not use yet is a command now: 52 of them, in the menu under `cards`,
+`rich` and `media`. Each one says how to use it when you type it with nothing after it. WhatsApp decides what it draws,
+so on some phones a look may be plainer than described, and the bot says so when WhatsApp refuses one.
+
+- A part is separated by `|`. A button is `Label=/command` (it sends that command back when pressed) or `Label=https://link` (it opens the page). `footer: words` adds a small footer where it fits.
+- Where a look needs a picture, reply to a photo or send the command with a photo. If you give neither, the bot uses its own banner.
+- Cards and buttons: `/menucard`, `/locationcard`, `/contactcard`, `/requestcontact`, `/richmenu`, `/richcards`, `/a2uimenu`, `/airichmenu`, `/widget`, `/buttongrid`, `/webview`, `/booking`, `/itable`, `/miniapp`, `/slotmachine`.
+- Rich replies: `/richtext`, `/richquote`, `/richcopy`, `/themedcard`, `/unifiedtable`, `/richlabel`, `/richdoc`, `/richpage`, `/richnote`, `/latex`, `/latexmsg`, `/richlink`, `/linklist`, `/sources`, `/suggest`, `/richgen` (shows "generating" and then the finished picture), `/botplan`, `/richmap`, `/transcriptcard`.
+- Pictures, video and files: `/richimage`, `/richmedia`, `/reels`, `/videogrid`, `/dynamicmedia`, `/richgallery`, `/linkcard`, `/linkpreview`, `/websitepreview`, `/sendfile`, `/photolive`, `/instantimage`, `/instantvideo`.
+- `/sendlater tomorrow 7am | Happy birthday!` has WhatsApp send the message later (more than 10 minutes ahead, within 14 days; a time of day is Lagos time).
+- Owner only: `/html`, `/richhtml`, and `/flow`, `/feedbackflow` (they open a WhatsApp Flow you have already published).
+- Links in these commands must be public web addresses: the bot refuses ones on private networks (`localhost`, `192.168.x.x` and the like), because pictures, videos and `/websitepreview` pages are fetched from the host.
+- `/latex` draws the formula by asking latex.codecogs.com, so the formula text goes to that site. `/latexmsg` stays inside WhatsApp.
+- Not added on purpose: sending as someone else, reaction flooding, payment and Meta AI plumbing, sticker annotation and posting statuses.
+- plogme adds a hidden channel annotation to every picture and video the bot uploads. The `NEWSLETTER_*` settings can point it at your own channel; they cannot switch it off.
+
 ## For sale: pairing and the source code
 
 Pairing is paid, and the bot is for sale. Anyone who is not an admin and tries to pair sees a card that says so, with two buttons: DM Developer (opens a chat with +2349034115677) and See Pricing.
@@ -161,3 +179,11 @@ Pairing is paid, and the bot is for sale. Anyone who is not an admin and tries t
 - WhatsApp: `/pair` from anyone but the owner shows the card. See Pricing sends `/pricing`, which anyone can also type. The pricing card has a Buy button for each item that opens the developer's WhatsApp with the message already typed.
 - Telegram: PAIR, PAIRING CODE, QR CODE and NEW QR show the same panel to anyone whose Telegram id is not in `TELEGRAM_ADMINS`. Someone who already has a number linked can still get a new code for that number. Set `TELEGRAM_DEV` and DM Developer opens that Telegram account instead of WhatsApp.
 - Admins and the owner pair exactly as before.
+
+## Telegram: the newest look
+
+The sale, pricing, menu, runtime and stats screens are sent as Telegram Rich Messages (Bot API 10.5): a real heading, a bordered price table, a folded "what you get" section, a footer, and the time the bot came online shown in each reader's own clock. The buttons under them are the same inline buttons as before, so every button works as it did.
+
+- If Telegram does not take a rich message, the older picture-and-caption panel is sent instead, so nobody is left without a screen. After three failures in a row rich messages are left alone for ten minutes. `TELEGRAM_RICH=off` turns them off.
+- `/start` sends the home panel with a party effect (private chats only). `TELEGRAM_EFFECT=off` turns it off, and a number there picks another effect. If Telegram refuses the effect the panel is sent without it.
+- The home panel keeps its banner picture, and the pairing code and QR screens are unchanged.
