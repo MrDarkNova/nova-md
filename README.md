@@ -40,13 +40,13 @@ The bot starts in **private** mode: it only answers the owner (and sudo). Random
 
 | Area | Commands |
 | --- | --- |
-| Menu | `/menu`, `/setmenu 1`, `/setmenu 2`, `/setmenu 3` |
+| Menu | `/menu`, `/setmenu 1`, `/setmenu 2`, `/setmenu 3`, `/setmenu 4` |
 | Media | `/play`, `/video`, `/tiktok`, `/ig`, `/spotify` |
 | Group | `/kick`, `/promote`, `/welcome`, `/antilink`, `/antimedia` |
 | Tools | `/removebg`, `/sticker`, `/tts`, `/qr` |
 | Owner | `/update`, `/pair`, `/ban`, `/mode`, `/addsudo`, `/delsudo`, `/sudolist` |
 
-`/setmenu` keeps the same box size and changes only the frame.
+`/setmenu` keeps the same box size and changes only the frame. `/setmenu 4` lists the sections with numbers: reply to the menu with a number to open that section, and reply 0 to go back.
 
 | Style | Look |
 | --- | --- |
@@ -116,60 +116,18 @@ Use a host that stays online. The startup command is `npm start`. Install `ffmpe
 
 Do not upload `.env` or the `session` folder to GitHub. Those belong to the person who paired the bot.
 
-## Extra WhatsApp features (from plogme)
+## Extra WhatsApp commands
 
-These use what the plogme library can do on top of the usual. WhatsApp decides whether it shows them, so on some phones
-a card or a button may look plainer than described, and the bot says so when WhatsApp refuses one.
+The bot runs on the official `@whiskeysockets/baileys` (7.0.0-rc14). These four use only what that library sends natively. Typing one with nothing after it shows how to use it.
 
-Group look (group admins, and the bot must be a group admin):
-- `/gwallpaper` reply to a photo. Add a number for how dark it is: `/gwallpaper 30`.
-- `/resetgwallpaper` puts the default back.
-- `/gcolor emerald` sets the chat colour (`blue`, `blue-tonal`, `emerald`, `emerald-tonal`, `pink`, `red`, `royal`, `purple`, `green`).
+- `/event Movie night | tomorrow 7pm | My place | bring snacks` sends a WhatsApp event. `/event Standup | in 2 hours for 30m` gives it an end. A time of day is Lagos time.
+- `/album <link> <link> ...` sends two to ten pictures or videos as one album.
+- `/latex E = mc^2 ; x^2 + y^2 = r^2` draws each formula as a picture (up to five, split by `;`). The formula is sent to latex.codecogs.com to be drawn.
+- `/sendfile https://example.com/report.pdf | report.pdf | Here it is` sends a link as a document, or reply to a file with `/sendfile name.ext | words` to send that file as a document.
 
-Private chat look (anyone, in their own chat with the bot): `/chatwallpaper`, `/resetchatwallpaper`, `/chatcolor`. They work like the group ones.
+Links in these commands must be public web addresses: the bot refuses ones on private networks (`localhost`, `192.168.x.x` and the like).
 
-Whole themes, colour and wallpaper together: `/gtheme` (group admins, the bot must be a group admin) and `/chattheme` (a private chat).
-- `/gtheme` alone shows a numbered sheet of all 24 themes (each drawn in code, no downloads). `/gtheme sunset`, `/gtheme 5` or `/gtheme midnight aurora` applies one.
-- `/gtheme sunset 30` makes the wallpaper 30% darker. `/gtheme sunset solid` sends flat colours only, with no picture.
-- `/gtheme random` picks one. `/gtheme emerald` (a bare colour name) picks the theme that goes with that colour.
-- Reply to a photo with `/gtheme emerald` to use your own photo as the wallpaper, with that theme's bubble colour.
-- `/gtheme reset` takes the chat back to WhatsApp's own look.
-- `/gcolor` and `/chatcolor` change the bubble colour only, because that is all a colour message carries. For the whole look use the theme commands, which put the colour and the wallpaper in the same message.
-- The shop's `/theme` (card looks for rank and profile cards) is a different thing and is unchanged.
-
-Messages and cards (anyone):
-- `/event Movie night | tomorrow 7pm | My place | bring snacks` posts a WhatsApp event. Add `for 2h` after the time for an end.
-- `/buttons Pick one | Menu=/menu | Docs=https://example.com` up to 3 buttons. A button sends a command back or opens a link.
-- `/richlist Next steps | Test: run the tests | Deploy: publish it`
-- `/table Build | Service, State | API, Online | Worker, Down`
-- `/codeblock js console.log(1)`, or reply to a message that holds the code: `/codeblock python`
-- `/copybutton npm install plogme` and `/quotecopy Install first | npm install plogme` give a one tap copy.
-- `/carousel Pick a plan`, then one card per line: `title ; text ; picture link ; button=link`.
-- `/album` followed by two or more picture or video links.
-- `/progress Uploading` shows a bar that fills up.
-- `/profilecard instagram crysnovax Crysnovax` (also `facebook`, `tiktok`, `youtube`, `x`).
-
-Owner only: `/statusmention @person words` posts a status that mentions people (reply to a photo or video to post that).
-
-The carousel is sent as an ordinary message on purpose: plogme 2.2.13's own `sendCarousel` crashes every time.
-
-## Newest WhatsApp looks (from plogme)
-
-Every look plogme 2.2.13 can send that the bot did not use yet is a command now: 52 of them, in the menu under `cards`,
-`rich` and `media`. Each one says how to use it when you type it with nothing after it. WhatsApp decides what it draws,
-so on some phones a look may be plainer than described, and the bot says so when WhatsApp refuses one.
-
-- A part is separated by `|`. A button is `Label=/command` (it sends that command back when pressed) or `Label=https://link` (it opens the page). `footer: words` adds a small footer where it fits.
-- Where a look needs a picture, reply to a photo or send the command with a photo. If you give neither, the bot uses its own banner.
-- Cards and buttons: `/menucard`, `/locationcard`, `/contactcard`, `/requestcontact`, `/richmenu`, `/richcards`, `/a2uimenu`, `/airichmenu`, `/widget`, `/buttongrid`, `/webview`, `/booking`, `/itable`, `/miniapp`, `/slotmachine`.
-- Rich replies: `/richtext`, `/richquote`, `/richcopy`, `/themedcard`, `/unifiedtable`, `/richlabel`, `/richdoc`, `/richpage`, `/richnote`, `/latex`, `/latexmsg`, `/richlink`, `/linklist`, `/sources`, `/suggest`, `/richgen` (shows "generating" and then the finished picture), `/botplan`, `/richmap`, `/transcriptcard`.
-- Pictures, video and files: `/richimage`, `/richmedia`, `/reels`, `/videogrid`, `/dynamicmedia`, `/richgallery`, `/linkcard`, `/linkpreview`, `/websitepreview`, `/sendfile`, `/photolive`, `/instantimage`, `/instantvideo`.
-- `/sendlater tomorrow 7am | Happy birthday!` has WhatsApp send the message later (more than 10 minutes ahead, within 14 days; a time of day is Lagos time).
-- Owner only: `/html`, `/richhtml`, and `/flow`, `/feedbackflow` (they open a WhatsApp Flow you have already published).
-- Links in these commands must be public web addresses: the bot refuses ones on private networks (`localhost`, `192.168.x.x` and the like), because pictures, videos and `/websitepreview` pages are fetched from the host.
-- `/latex` draws the formula by asking latex.codecogs.com, so the formula text goes to that site. `/latexmsg` stays inside WhatsApp.
-- Not added on purpose: sending as someone else, reaction flooding, payment and Meta AI plumbing, sticker annotation and posting statuses.
-- plogme adds a hidden channel annotation to every picture and video the bot uploads. The `NEWSLETTER_*` settings can point it at your own channel; they cannot switch it off.
+The official library cannot send buttons, carousels, rich cards, flows or chat themes, so the bot has none of those.
 
 ## For sale: pairing and the source code
 
