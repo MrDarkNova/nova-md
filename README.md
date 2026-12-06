@@ -129,6 +129,13 @@ Links in these commands must be public web addresses: the bot refuses ones on pr
 
 The official library cannot send buttons, carousels, rich cards, flows or chat themes, so the bot has none of those.
 
+## View once and anti view once
+
+`/antiviewonce on` sends every view once photo, video or voice note that reaches the bot to the owner (`OWNER_NUMBER`, or the paired number when none is set), with who sent it and where. `/antiviewonce` on its own shows the state: whether it is on, which number it sends to, how many saved copies there are, and why the last view once was or was not saved and sent. `/vv` (reply to a view once) opens one in the same chat, from the copy saved the moment it arrived.
+
+- Copies are kept for 24 hours (`VIEWONCE_KEEP_HOURS`), and saving can be switched off with `VIEWONCE_KEEP=off`.
+- Settings and saved copies live in the data folder. On a host with no storage volume they are lost on every redeploy: set `ANTI_VIEW_ONCE=on` in the host variables so anti view once starts on after each one. A view once that arrived before the redeploy cannot be opened afterwards.
+
 ## For sale: pairing and the source code
 
 Pairing is paid, and the bot is for sale. Anyone who is not an admin and tries to pair sees a card that says so, with two buttons: DM Developer (opens a chat with +2349034115677) and See Pricing.
