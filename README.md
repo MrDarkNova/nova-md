@@ -118,7 +118,7 @@ Do not upload `.env` or the `session` folder to GitHub. Those belong to the pers
 
 ## Extra WhatsApp commands
 
-The bot runs on the official `@whiskeysockets/baileys` (7.0.0-rc14). These four use only what that library sends natively. Typing one with nothing after it shows how to use it.
+The bot runs on the official `@whiskeysockets/baileys` (7.1.1). These four use only what that library sends natively. Typing one with nothing after it shows how to use it.
 
 - `/event Movie night | tomorrow 7pm | My place | bring snacks` sends a WhatsApp event. `/event Standup | in 2 hours for 30m` gives it an end. A time of day is Lagos time.
 - `/album <link> <link> ...` sends two to ten pictures or videos as one album.
