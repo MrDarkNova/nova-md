@@ -136,6 +136,15 @@ The official library cannot send buttons, carousels, rich cards, flows or chat t
 - Copies are kept for 24 hours (`VIEWONCE_KEEP_HOURS`), and saving can be switched off with `VIEWONCE_KEEP=off`.
 - Settings and saved copies live in the data folder. On a host with no storage volume they are lost on every redeploy: set `ANTI_VIEW_ONCE=on` in the host variables so anti view once starts on after each one. A view once that arrived before the redeploy cannot be opened afterwards.
 
+## Videos of any size
+
+`/video` and the link downloaders have no 48 MB limit any more. Downloads are written to disk instead of memory, so a long video does not use up the host's RAM, and a download that goes quiet for 30 seconds is dropped and the next source is tried.
+
+- Up to 64 MB the video is sent as a normal playable video.
+- Bigger than that it is sent as an mp4 file (a document), which WhatsApp allows up to 2 GB. If the video is already h264 with aac sound it is sent untouched, otherwise it is converted to mp4 first. A line tells the chat that a big file is on its way.
+- `VIDEO_INLINE_MB` changes the 64 MB switch point, `VIDEO_MAX_MB` the biggest download accepted (1536 by default) and `VIDEO_WAIT_SEC` how long one video may take to fetch (720 by default).
+- yt-dlp is checked when it is first needed. If the one on the host is older than 45 days the bot downloads the current one, and it does the same when YouTube answers "The page needs to be reloaded" (and then retries without cookies).
+
 ## For sale: pairing and the source code
 
 Pairing is paid, and the bot is for sale. Anyone who is not an admin and tries to pair sees a card that says so, with two buttons: DM Developer (opens a chat with +2349034115677) and See Pricing.
