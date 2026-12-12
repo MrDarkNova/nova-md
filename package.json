@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@hapi/boom": "^10.0.1",
-    "@whiskeysockets/baileys": "7.1.1",
+    "@whiskeysockets/baileys": "7.2.1",
     "canvaskit-wasm": "^0.42.0",
     "dotenv": "^18.0.10",
     "ffmpeg-static": "^5.3.0",

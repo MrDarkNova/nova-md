@@ -43,7 +43,7 @@ The bot starts in **private** mode: it only answers the owner (and sudo). Random
 | Menu | `/menu`, `/setmenu 1`, `/setmenu 2`, `/setmenu 3`, `/setmenu 4` |
 | Media | `/play`, `/video`, `/tiktok`, `/ig`, `/spotify` |
 | Group | `/kick`, `/promote`, `/welcome`, `/antilink`, `/antimedia` |
-| Tools | `/removebg`, `/sticker`, `/tts`, `/qr` |
+| Tools | `/removebg`, `/sticker`, `/vsticker`, `/tts`, `/qr` |
 | Owner | `/update`, `/pair`, `/ban`, `/mode`, `/addsudo`, `/delsudo`, `/sudolist` |
 
 `/setmenu` keeps the same box size and changes only the frame. `/setmenu 4` lists the sections with numbers: reply to the menu with a number to open that section, and reply 0 to go back.
@@ -118,7 +118,7 @@ Do not upload `.env` or the `session` folder to GitHub. Those belong to the pers
 
 ## Extra WhatsApp commands
 
-The bot runs on the official `@whiskeysockets/baileys` (7.1.1). These four use only what that library sends natively. Typing one with nothing after it shows how to use it.
+The bot runs on the official `@whiskeysockets/baileys` (7.2.1). These four use only what that library sends natively. Typing one with nothing after it shows how to use it.
 
 - `/event Movie night | tomorrow 7pm | My place | bring snacks` sends a WhatsApp event. `/event Standup | in 2 hours for 30m` gives it an end. A time of day is Lagos time.
 - `/album <link> <link> ...` sends two to ten pictures or videos as one album.
@@ -135,6 +135,15 @@ The official library cannot send buttons, carousels, rich cards, flows or chat t
 
 - Copies are kept for 24 hours (`VIEWONCE_KEEP_HOURS`), and saving can be switched off with `VIEWONCE_KEEP=off`.
 - Settings and saved copies live in the data folder. On a host with no storage volume they are lost on every redeploy: set `ANTI_VIEW_ONCE=on` in the host variables so anti view once starts on after each one. A view once that arrived before the redeploy cannot be opened afterwards.
+
+## Stickers with sound
+
+`/vsticker` (also `/vs` and `/videosticker`) turns a video into one of WhatsApp's new stickers with sound. Reply to a video with the command, or send a video with the command as its caption. The moving sticker is made the same way `/sticker` makes it (512x512, up to 6 seconds), the sound of the video is cut to the same length, and both go out as one sound sticker, which plays when it is tapped.
+
+- A video with no sound becomes a normal animated sticker, and the bot says so.
+- If the sound cannot be read, or WhatsApp does not take the sound sticker, the plain animated sticker is sent with a line saying so, so the command always gives something.
+- Sound stickers need a WhatsApp that has the feature. WhatsApp is rolling it out slowly, so a person on an older app may see nothing where the sticker should be.
+- Plain `/sticker` still makes silent stickers.
 
 ## Videos of any size
 
