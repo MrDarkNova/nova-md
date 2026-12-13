@@ -52,7 +52,9 @@
    "color": "#ff7eb6",
    "tag": "Tap",
    "about": "Flip the cards and find every pair.",
-   "aliases": [],
+   "aliases": [
+    "matchgame"
+   ],
    "time": true
   },
   {
