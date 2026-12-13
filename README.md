@@ -164,6 +164,7 @@ Pairing is paid, and the bot is for sale. Anyone who is not an admin and tries t
 - WhatsApp: `/pair` from anyone but the owner shows the card. See Pricing sends `/pricing`, which anyone can also type. The pricing card has a Buy button for each item that opens the developer's WhatsApp with the message already typed.
 - Telegram: PAIR, PAIRING CODE, QR CODE and NEW QR show the same panel to anyone whose Telegram id is not in `TELEGRAM_ADMINS`. Someone who already has a number linked can still get a new code for that number. Set `TELEGRAM_DEV` and DM Developer opens that Telegram account instead of WhatsApp.
 - Admins and the owner pair exactly as before.
+- Each paired number runs as its own process. On a restart they come back spaced 3 seconds apart by default, so several of them don't hit memory at the same instant. `CHILD_RESUME_STAGGER_MS` changes the gap.
 
 ## Telegram: the newest look
 
