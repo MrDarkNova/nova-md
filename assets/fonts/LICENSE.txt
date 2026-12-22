@@ -1,9 +1,12 @@
-Fonts used to draw chat screenshots (cut down to the letters and emoji the bot needs):
+Fonts used to draw chat screenshots and code cards (cut down to the letters and emoji the bot needs):
 
 Inter (Regular, SemiBold)      Copyright 2016-2023 The Inter Project Authors (https://github.com/rsms/inter)
                                SIL Open Font License 1.1 (https://scripts.sil.org/OFL)
 
+JetBrains Mono (Regular, Bold)  Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+                               SIL Open Font License 1.1, full text in OFL-JetBrainsMono.txt
+
 Noto Color Emoji (subset)      Copyright 2013 Google Inc. (https://github.com/googlefonts/noto-emoji)
                                SIL Open Font License 1.1 (https://scripts.sil.org/OFL)
 
-Both are free to use, change and share, including in a bot like this one, as long as they are not sold by themselves.
+All three are free to use, change and share, including in a bot like this one, as long as they are not sold by themselves.
