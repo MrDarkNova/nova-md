@@ -146,6 +146,15 @@ The official library cannot send buttons, carousels, rich cards, flows or chat t
 - **View once and web links.** Since late 2026 WhatsApp sends view once only to some linked devices. A bot linked as a Chrome browser gets an empty placeholder, so there is nothing to save or open. The bot counts these (`/antiviewonce`), tells the owner once an hour, and `/vv` says it arrived empty. To receive them, link the bot as an Android companion: add `WA_BROWSER=android` to the host variables (Railway: the service, Variables), and for a number paired from Telegram also `WA_BROWSER_NUMBERS=2348012345678` (digits only, comma between several, or `all`). Then delete that session (Telegram: DELETE SESSION) and pair again. The choice is made at pairing and never changes a login that already works. Customer bots stay on the web link unless their number is listed. This link type is experimental: it is reported to fail for Business accounts and for some personal ones, so if WhatsApp rejects it before it ever connects, the bot clears that login by itself and the next pairing uses the web link (for a day, then the setting is tried again). To stop trying, remove the two variables.
 - Settings and saved copies live in the data folder. On a host with no storage volume they are lost on every redeploy: set `ANTI_VIEW_ONCE=on` in the host variables so anti view once starts on after each one. A view once that arrived before the redeploy cannot be opened afterwards.
 
+## Backup and moving to a new deploy
+
+In the Telegram panel, ADMIN MENU has two buttons (only the ids in `TELEGRAM_ADMINS` can use them).
+
+- **⛁ BACKUP** sends everything the bot keeps to your Telegram chat: settings, profiles, economy, memory, stickers, pictures, sounds and the data of every paired number. It comes as one or more `.tar.gz` files small enough for Telegram. Nothing is deleted. Keep the files private: they hold everyone's data and your AI keys.
+- **⇄ TRANSFER** loads them into another deploy. Deploy the new bot, press it there, forward every backup file into the chat, then press APPLY AND RESTART. It merges: nothing there is deleted, the backup wins where both have the same thing, and whatever is replaced is copied to `*.before-restore` first.
+
+WhatsApp logins and YouTube cookies are never in a backup, so pair the numbers again after moving. Mount a volume on the new host first, or the data is lost at its next deploy. If both deploys use the same Telegram bot token, stop the old one before starting the new one.
+
 ## Telegram sticker packs
 
 `/telesticker https://t.me/addstickers/PackName` (or reply to a message that has the link) turns a whole Telegram sticker set into a WhatsApp sticker pack, up to 120 stickers. Still and moving stickers go in separate packs, 60 in each at most. A big set of moving stickers takes a few minutes and nothing else waits on it. If WhatsApp refuses the pack, the first 30 come one by one. `/telesticker <link> 10` takes only the first ten. With `TELEGRAM_BOT_TOKEN` set the set is read straight from Telegram; without it a public mirror is tried, which does not have every set.
