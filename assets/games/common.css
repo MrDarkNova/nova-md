@@ -48,7 +48,7 @@ html.hub,html.hub body{position:static;overflow:auto;height:auto;min-height:100%
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-gap:12px}
 .tile{position:relative;display:block;padding:14px 14px 12px;border-radius:20px;background:var(--panel);border:1px solid rgba(255,255,255,.07);min-height:132px;overflow:hidden;touch-action:manipulation}
 .tile:active{transform:scale(.98);background:var(--panel2)}
-.tile .em{font-size:38px;line-height:1}
+.tile .em{font-size:38px;line-height:1;color:var(--c,var(--acc))}
 .tile .nm{margin-top:10px;font-weight:700;font-size:17px}
 .tile .tg{margin-top:2px;color:var(--muted);font-size:13px}
 .tile .bs{position:absolute;right:12px;top:12px;font-size:12px;color:var(--warn);font-weight:700}

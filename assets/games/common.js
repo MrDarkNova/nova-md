@@ -169,7 +169,7 @@
     for (var k in NG.held) if (NG.held[k]) press(k, false);
   });
 
-  // Draws buttons in a container. defs: [{k:'left', t:'◀', cls:'wide'}]. Holding keeps NG.held[k] true.
+  // Draws buttons in a container. defs: [{k:'left', t:'◄', cls:'wide'}]. Holding keeps NG.held[k] true.
   NG.buttons = function (box, defs) {
     var row = el('div', 'prow');
     defs.forEach(function (d) {
@@ -247,9 +247,9 @@
       var box = el('div', 'stat'); box.appendChild(el('small', '', s[1]));
       var b = el('b', '', String(s[2])); box.appendChild(b); stats.appendChild(box); statEls[s[0]] = b;
     });
-    var mute = el('button', 'mute', muted ? '🔇' : '🔊'); mute.setAttribute('type', 'button'); mute.setAttribute('aria-label', 'sound');
+    var mute = el('button', 'mute', muted ? '✕' : '♪'); mute.setAttribute('type', 'button'); mute.setAttribute('aria-label', 'sound');
     mute.addEventListener('click', function () {
-      muted = !muted; sset('ng:muted', muted ? '1' : '0'); mute.textContent = muted ? '🔇' : '🔊'; unlock();
+      muted = !muted; sset('ng:muted', muted ? '1' : '0'); mute.textContent = muted ? '✕' : '♪'; unlock();
     });
     bar.appendChild(back); bar.appendChild(ttl); bar.appendChild(stats); bar.appendChild(mute);
     var stage = el('div'); stage.id = 'stage';
@@ -371,7 +371,7 @@
   };
   NG.share = function (score, extra) {
     var url = String(location.href).split('#')[0];
-    var text = (score != null ? 'I scored ' + score + ' in ' : 'Play ') + NG.title + ' ' + (extra || '🎮');
+    var text = (score != null ? 'I scored ' + score + ' in ' : 'Play ') + NG.title + ' ' + (extra || '◈');
     if (navigator.share) { navigator.share({ title: NG.title, text: text, url: url }).catch(function () { /* cancelled */ }); return; }
     window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank');
   };

@@ -151,7 +151,7 @@
     var band = Math.floor(score / 300);
     if (band !== lastBand) {
       lastBand = band; nightTarget = band % 2 === 1 ? 1 : 0;
-      toast = 2; toastTxt = nightTarget ? '🌙 Night run' : '☀️ Sunrise';
+      toast = 2; toastTxt = nightTarget ? '☾ Night run' : '☼ Sunrise';
       NG.snd('coin');
     }
     // fox

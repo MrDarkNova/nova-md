@@ -13,7 +13,7 @@
 </head>
 <body>
 <div class="hubwrap">
-  <h1>🎮 DarkNova Games</h1>
+  <h1>◈ DarkNova Games</h1>
   <p class="sub" id="sub">Pick a game. It opens right here.</p>
   <div class="grid" id="grid"></div>
   <footer>Works on iPhone and Android. Scores stay on this phone.</footer>
@@ -37,7 +37,7 @@
     var b = best(g);
     var html = '<div class="em"></div><div class="nm"></div><div class="tg"></div>' + (b ? '<div class="bs"></div>' : '');
     a.innerHTML = html;
-    a.querySelector('.em').textContent = g.emoji || '🎮';
+    a.querySelector('.em').textContent = g.emoji || '◈';
     a.querySelector('.nm').textContent = g.name;
     a.querySelector('.tg').textContent = g.tag || '';
     if (b) a.querySelector('.bs').textContent = b;

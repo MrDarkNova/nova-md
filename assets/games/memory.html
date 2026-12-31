@@ -44,11 +44,12 @@
     hard:   { name: 'Hard',   cols: 5, rows: 6, pairs: 15, desc: '30 cards, 15 pairs' }
   };
   var ORDER = ['easy', 'normal', 'hard'];
-  // 32 emoji that cannot be mistaken for each other (different shapes and colours). Each game uses a random subset.
-  var POOL = ['🐢', '🐙', '🦋', '🐳', '🐧', '🦄', '🐝', '🦀',
-    '🐸', '🦉', '🐘', '🦒', '🍎', '🍌', '🍇', '🍉',
-    '🍓', '🍍', '🍕', '🍩', '🌵', '🍄', '⭐', '🔥',
-    '🌈', '⚽', '🎈', '🚀', '🎸', '🔔', '🎁', '🚗'];
+  // 32 symbols with shapes that cannot be mistaken for each other. Each game uses a random subset.
+  var POOL = ['★', '◆', '●', '▲', '■', '♛', '♞', '♜',
+    '♝', '♡', '♪', '♫', '☼', '☾', '✿', '✦',
+    '✚', '◎', '∞', 'Ω', 'π', 'Σ', '♤', '♧',
+    '⚑', '◐', '⬢', '⌘', '§', '¶', '∿', '⁂'];
+  var TINT = ['#e11d48', '#2563eb', '#059669', '#d97706', '#7c3aed', '#0891b2', '#be185d', '#475569'];
   var FLIP = 0.22, SHOW = 0.72, GAP = 8, MARGIN = 10;
 
   var diff = 'normal', sel = 'normal';
@@ -286,7 +287,7 @@
 
   /* ---------- drawing ---------- */
   function easeBack(t) { var u = t - 1; return 1 + 2.70158 * u * u * u + 1.70158 * u * u; }
-  var EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif';
+  var SYMBOLS = '"Segoe UI Symbol","Noto Sans Symbols2","Noto Sans Symbols",sans-serif';
   function star4(x, y, r) {
     ctx.beginPath();
     for (var k = 0; k < 8; k++) {
@@ -315,8 +316,8 @@
       NG.rr(ctx, -w / 2, -h / 2, w, h, rad);
       ctx.fillStyle = '#fff6fa'; ctx.fill();
       ctx.lineWidth = 2.5; ctx.strokeStyle = c.settled ? '#3ddc84' : ACC; ctx.stroke();
-      ctx.font = Math.floor(mn * 0.58) + 'px ' + EMOJI;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#000';
+      ctx.font = Math.floor(mn * 0.58) + 'px ' + SYMBOLS;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = TINT[POOL.indexOf(c.v) % TINT.length];
       ctx.fillText(c.v, 0, mn * 0.04);
     } else {
       var g = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);

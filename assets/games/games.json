@@ -4,7 +4,7 @@
   {
    "id": "snake",
    "name": "Snake",
-   "emoji": "🐍",
+   "emoji": "∿",
    "color": "#3ddc84",
    "tag": "Swipe",
    "about": "Swipe to steer. Eat, grow, do not crash.",
@@ -13,7 +13,7 @@
   {
    "id": "2048",
    "name": "2048",
-   "emoji": "🔢",
+   "emoji": "▦",
    "color": "#f2b179",
    "tag": "Swipe",
    "about": "Slide and merge the tiles to reach 2048.",
@@ -26,7 +26,7 @@
   {
    "id": "flap",
    "name": "Flap",
-   "emoji": "🐤",
+   "emoji": "➤",
    "color": "#ffd24a",
    "tag": "Tap",
    "about": "Tap to flap through the gaps.",
@@ -37,7 +37,7 @@
   {
    "id": "runner",
    "name": "Runner",
-   "emoji": "🦊",
+   "emoji": "↠",
    "color": "#ff9f43",
    "tag": "Tap and swipe",
    "about": "Jump the spikes and duck the birds.",
@@ -48,7 +48,7 @@
   {
    "id": "memory",
    "name": "Memory",
-   "emoji": "🃏",
+   "emoji": "♤",
    "color": "#ff7eb6",
    "tag": "Tap",
    "about": "Flip the cards and find every pair.",
@@ -58,7 +58,7 @@
   {
    "id": "mines",
    "name": "Mines",
-   "emoji": "💣",
+   "emoji": "✺",
    "color": "#6c8cff",
    "tag": "Tap and hold",
    "about": "Find the safe squares. Flag the mines.",

@@ -92,7 +92,7 @@
 
   function showDialog() {
     dialogShown = true;
-    var medal = score >= 30 ? '🥇 Gold medal!' : score >= 20 ? '🥈 Silver medal!' : score >= 10 ? '🥉 Bronze medal!' : 'Reach 10 for a bronze medal.';
+    var medal = score >= 30 ? '★★★ Gold medal!' : score >= 20 ? '★★ Silver medal!' : score >= 10 ? '★ Bronze medal!' : 'Reach 10 for a bronze medal.';
     NG.over({ score: score, lines: [medal], again: start });
   }
 
