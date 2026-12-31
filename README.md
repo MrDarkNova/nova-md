@@ -151,9 +151,9 @@ The official library cannot send buttons, carousels, rich cards, flows or chat t
 In the Telegram panel, ADMIN MENU has two buttons (only the ids in `TELEGRAM_ADMINS` can use them).
 
 - **⛁ BACKUP** sends everything the bot keeps to your Telegram chat: settings, profiles, economy, memory, stickers, pictures, sounds and the data of every paired number. It comes as one or more `.tar.gz` files small enough for Telegram. Nothing is deleted. Keep the files private: they hold everyone's data and your AI keys.
-- **⇄ TRANSFER** loads them into another deploy. Deploy the new bot, press it there, forward every backup file into the chat, then press APPLY AND RESTART. It merges: nothing there is deleted, the backup wins where both have the same thing, and whatever is replaced is copied to `*.before-restore` first.
+- **⇄ TRANSFER** loads them into another deploy. Deploy the new bot, press it there and send the WhatsApp number the data should go to, then forward every backup file into the chat. If the number is already paired, the data moves as soon as the last file is in. If it is not, you get a pairing code, and the data moves as soon as you pair. If the backup holds more than one bot with its own data, you are asked which one goes to that number; the others stay under their own numbers. It merges: nothing there is deleted, the backup wins where both have the same thing, and whatever is replaced is copied to `*.before-restore` first. A bot that runs WhatsApp itself restarts to load it.
 
-WhatsApp logins and YouTube cookies are never in a backup, so pair the numbers again after moving. Mount a volume on the new host first, or the data is lost at its next deploy. If both deploys use the same Telegram bot token, stop the old one before starting the new one.
+WhatsApp logins and YouTube cookies are never in a backup, so numbers are paired again after moving. Mount a volume on the new host first, or the data is lost at its next deploy. If both deploys use the same Telegram bot token, stop the old one before starting the new one.
 
 ## Telegram sticker packs
 
