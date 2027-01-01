@@ -152,17 +152,17 @@ The official library cannot send buttons, carousels, rich cards, flows or chat t
 
 - Copies are kept for 24 hours (`VIEWONCE_KEEP_HOURS`), and saving can be switched off with `VIEWONCE_KEEP=off`.
 - **View once needs an Android link.** Since late 2026 WhatsApp sends view once only to some linked devices. A bot linked the normal way gets an empty placeholder, so there is nothing to save or open. The bot counts these (`/antiviewonce`), tells the owner once an hour, and `/vv` says it arrived empty. To receive them the bot has to be linked as an Android companion, and only a **QR scan** can do that: WhatsApp refuses a pairing code from an Android device, so pairing codes always make the normal link.
-  - Telegram panel (admins): **PAIR** → **QR + VIEW ONCE**, and scan the QR with WhatsApp (Linked devices). The QR has to be shown on a second phone or screen. A number that is already paired is switched over and keeps its settings (do not DELPAIR it first, that clears them). Remove its old entry under Linked devices afterwards.
+  - Telegram panel (admins): **Pair** → **QR + view once**, and scan the QR with WhatsApp (Linked devices). The QR has to be shown on a second phone or screen. A number that is already paired is switched over and keeps its settings (do not Delpair it first, that clears them). Remove its old entry under Linked devices afterwards.
   - Without the panel: set `AUTH_MODE=qr` and `WA_BROWSER=android`, delete the session and scan the QR.
   - The choice is made when linking and never changes a login that already works. The Android link is experimental: WhatsApp may refuse it (Business accounts in particular) or still hold a view once back. If it refuses the link, use the plain QR or a pairing code.
 - Settings and saved copies live in the data folder. On a host with no storage volume they are lost on every redeploy: set `ANTI_VIEW_ONCE=on` in the host variables so anti view once starts on after each one. A view once that arrived before the redeploy cannot be opened afterwards.
 
 ## Backup and moving to a new deploy
 
-In the Telegram panel, ADMIN MENU has two buttons (only the ids in `TELEGRAM_ADMINS` can use them).
+In the Telegram panel, Admin menu has two buttons (only the ids in `TELEGRAM_ADMINS` can use them).
 
-- **⛁ BACKUP** sends everything the bot keeps to your Telegram chat: settings, profiles, economy, memory, stickers, pictures, sounds and the data of every paired number. It comes as one or more `.tar.gz` files small enough for Telegram. Nothing is deleted. Keep the files private: they hold everyone's data and your AI keys.
-- **⇄ TRANSFER** loads them into another deploy. Deploy the new bot, press it there and send the WhatsApp number the data should go to, then forward every backup file into the chat. If the number is already paired, the data moves as soon as the last file is in. If it is not, you get a pairing code, and the data moves as soon as you pair. If the backup holds more than one bot with its own data, you are asked which one goes to that number; the others stay under their own numbers. It merges: nothing there is deleted, the backup wins where both have the same thing, and whatever is replaced is copied to `*.before-restore` first. A bot that runs WhatsApp itself restarts to load it.
+- **Backup** sends everything the bot keeps to your Telegram chat: settings, profiles, economy, memory, stickers, pictures, sounds and the data of every paired number. It comes as one or more `.tar.gz` files small enough for Telegram. Nothing is deleted. Keep the files private: they hold everyone's data and your AI keys.
+- **Transfer** loads them into another deploy. Deploy the new bot, press it there and send the WhatsApp number the data should go to, then forward every backup file into the chat. If the number is already paired, the data moves as soon as the last file is in. If it is not, you get a pairing code, and the data moves as soon as you pair. If the backup holds more than one bot with its own data, you are asked which one goes to that number; the others stay under their own numbers. It merges: nothing there is deleted, the backup wins where both have the same thing, and whatever is replaced is copied to `*.before-restore` first. A bot that runs WhatsApp itself restarts to load it.
 
 WhatsApp logins and YouTube cookies are never in a backup, so numbers are paired again after moving. Mount a volume on the new host first, or the data is lost at its next deploy. If both deploys use the same Telegram bot token, stop the old one before starting the new one.
 
@@ -194,7 +194,7 @@ Pairing is paid, and the bot is for sale. Anyone who is not an admin and tries t
 
 - Prices: bot source code ₦15,000, pairing ₦1,000. They, the currency and the developer's number are all in `src/lib/sale.js`, so a change is one edit.
 - WhatsApp: `/pair` from anyone but the owner shows the card. See Pricing sends `/pricing`, which anyone can also type. The pricing card has a Buy button for each item that opens the developer's WhatsApp with the message already typed.
-- Telegram: PAIR, PAIRING CODE, QR CODE and NEW QR show the same panel to anyone whose Telegram id is not in `TELEGRAM_ADMINS`. Someone who already has a number linked can still get a new code for that number. Set `TELEGRAM_DEV` and DM Developer opens that Telegram account instead of WhatsApp.
+- Telegram: Pair, Pairing code, QR code and New QR show the same panel to anyone whose Telegram id is not in `TELEGRAM_ADMINS`. Someone who already has a number linked can still get a new code for that number. Set `TELEGRAM_DEV` and DM Developer opens that Telegram account instead of WhatsApp.
 - Admins and the owner pair exactly as before.
 
 ## Telegram: the newest look
@@ -203,4 +203,5 @@ The sale, pricing, menu, runtime and stats screens are sent as Telegram Rich Mes
 
 - If Telegram does not take a rich message, the older picture-and-caption panel is sent instead, so nobody is left without a screen. After three failures in a row rich messages are left alone for ten minutes. `TELEGRAM_RICH=off` turns them off.
 - `/start` sends the home panel with a party effect (private chats only). `TELEGRAM_EFFECT=off` turns it off, and a number there picks another effect. If Telegram refuses the effect the panel is sent without it.
-- The home panel keeps its banner picture, and the pairing code and QR screens are unchanged.
+- The home panel keeps its banner picture.
+- Every screen and button uses premium (custom) emoji, which need the bot's owner to have Telegram Premium. Without it the buttons carry everyday emoji instead: the admin's own account decides, and `TELEGRAM_PREMIUM=on` or `off` settles it.
