@@ -148,13 +148,13 @@ The official library cannot send buttons, carousels, rich cards, flows or chat t
 
 ## View once and anti view once
 
-`/antiviewonce on` sends every view once photo, video or voice note that reaches the bot to the owner (`OWNER_NUMBER`, or the paired number when none is set), with who sent it and where. `/antiviewonce` on its own shows the state: whether it is on, which number it sends to, how many saved copies there are, and why the last view once was or was not saved and sent. `/vv` (reply to a view once) opens one in the same chat, from the copy saved the moment it arrived.
+`/antiviewonce on` quietly sends every view once photo, video or voice note that reaches the bot to the owner's own chat (`OWNER_NUMBER`, or the paired number when none is set). Nothing is posted where it came from. `/antiviewonce status` shows which number it sends to, how the bot is linked, how many copies are saved and what happened to the last view once. `/vv` (reply to a view once) opens one in the same chat, from the copy saved the moment it arrived.
 
 - Copies are kept for 24 hours (`VIEWONCE_KEEP_HOURS`), and saving can be switched off with `VIEWONCE_KEEP=off`.
-- **View once needs an Android login.** Since late 2026 WhatsApp sends view once only to some linked devices. A bot linked the normal way gets an empty placeholder, so there is nothing to save or open. The bot counts these (`/antiviewonce`), tells the owner once an hour, and `/vv` says it arrived empty.
-  - **One phone:** pair as usual (a pairing code is fine), then send `/antiviewonce android` to the bot. It logs in again as an Android companion, without a new pairing. If WhatsApp refuses, it goes back to the normal link and keeps the login. `/antiviewonce web` switches back.
-  - With a second phone or screen you can also link as Android from the start: Telegram panel (admins) **Pair** → **QR + view once**, or without the panel `AUTH_MODE=qr` and `WA_BROWSER=android`, delete the session and scan. A number that is already paired is switched over by that button and keeps its settings (do not Delpair it first).
-  - Both are experimental: WhatsApp may refuse the Android login (Business accounts in particular), log the bot out (pair again if so) or still hold a view once back. WhatsApp refuses a pairing code from an Android device, so a pairing code by itself always makes the normal link.
+- **Reply or react** to a view once and it is sent to your own chat. `/vv` opens it in the chat where you type it.
+- **WhatsApp only sends view once to an Android login**, so a new pairing switches itself about 20 seconds after it connects, and `/antiviewonce on` switches a number that was paired before. One phone and a pairing code are enough.
+  - If WhatsApp refuses, the bot goes back to the normal link and does not try again by itself. `/antiviewonce web` switches back by hand. `VIEWONCE_ANDROID=off` stops the switching.
+  - It is experimental: WhatsApp may refuse it (Business accounts in particular) or log the bot out (pair again, and it stays on the normal link).
 - Settings and saved copies live in the data folder. On a host with no storage volume they are lost on every redeploy: set `ANTI_VIEW_ONCE=on` in the host variables so anti view once starts on after each one. A view once that arrived before the redeploy cannot be opened afterwards.
 
 ## Backup and moving to a new deploy
